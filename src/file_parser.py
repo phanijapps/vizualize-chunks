@@ -1,0 +1,40 @@
+"""
+File parsing utilities for extracting text from various document formats.
+"""
+
+from langchain_unstructured import UnstructuredLoader
+import tempfile
+import os
+
+
+def parse_uploaded_file(uploaded_file) -> str:
+    """
+    Parses the uploaded file and extracts text content.
+
+    Args:
+        uploaded_file: Streamlit uploaded file object.
+
+    Returns:
+        str: Extracted text from the file.
+
+    Raises:
+        ValueError: If the file format is not supported.
+    """
+    file_extension = uploaded_file.name.split('.')[-1].lower()
+
+    if file_extension not in ['pdf', 'doc', 'docx', 'txt', 'md']:
+        raise ValueError(f"Unsupported file format: {file_extension}")
+
+    # Create a temporary file to save the uploaded content
+    with tempfile.NamedTemporaryFile(delete=False, suffix=f".{file_extension}") as temp_file:
+        temp_file.write(uploaded_file.read())
+        temp_file_path = temp_file.name
+
+    try:
+        loader = UnstructuredLoader(temp_file_path)
+        documents = loader.load()
+        text = "\n".join([doc.page_content for doc in documents])
+        return text
+    finally:
+        # Clean up the temporary file
+        os.unlink(temp_file_path)

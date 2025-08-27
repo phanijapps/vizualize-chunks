@@ -1,0 +1,12 @@
+langchain
+langchain-community
+streamlit
+nltk
+unstructured[pdf]
+unstructured[docx]
+unstructured[md]
+langchain-unstructured
+langchain-ollama
+langchain-experimental
+pandas
+tabulate
