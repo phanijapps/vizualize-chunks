@@ -1,6 +1,6 @@
 langchain
 langchain-community
-streamlit
+gradio
 nltk
 unstructured[pdf]
 unstructured[docx]

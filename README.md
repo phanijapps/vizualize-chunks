@@ -13,8 +13,8 @@ A Streamlit application demonstrating various text chunking strategies for RAG (
 ## Quick Start
 
 1. Install dependencies: `uv pip install -r requirements.txt`
-2. Run the app: `uv run streamlit run src/app.py`
-3. Open http://localhost:8501 in your browser
+2. Run the app: `python src/app.py`
+3. Open http://localhost:7860 in your browser
 
 ## Note: 
 Multimodal not working yet.
